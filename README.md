@@ -6,7 +6,7 @@
 
 ## 本机一键运行
 
-Windows 和 macOS 只需要先安装 [Docker Desktop](https://www.docker.com/products/docker-desktop/)（自带 Compose v2）。不用单独安装 Flutter、Go 或 PostgreSQL。Windows 使用 Docker Desktop 的 WSL2 后端。第一次构建要联网，镜像会下载 Flutter 3.50.1 并编译 Web。
+Windows 和 macOS 只需要先安装 [Docker Desktop](https://www.docker.com/products/docker-desktop/)（自带 Compose v2）。不用单独安装 Flutter、Go 或 PostgreSQL。Windows 使用 Docker Desktop 的 WSL2 后端。第一次构建要联网，镜像会下载 Flutter 3.50.1 并编译 Web。运行镜像不再执行 `apt-get`。官方源连不上时，构建会改用镜像再试一次。
 
 在仓库根目录执行：
 
