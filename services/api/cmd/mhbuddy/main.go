@@ -18,6 +18,9 @@ import (
 )
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "health" {
+		os.Exit(healthCheck())
+	}
 	root := repoRoot()
 	content := getenv("CONTENT_DIR", filepath.Join(root, "content", "fixtures"))
 	if len(os.Args) > 1 && os.Args[1] == "pack" {
@@ -82,6 +85,20 @@ func main() {
 	log.Printf("MH伙伴助手 listening on http://127.0.0.1:%s/  devAuth=%v", port, dev)
 	server := &http.Server{Handler: srv, ReadHeaderTimeout: 10 * time.Second}
 	log.Fatal(server.Serve(ln))
+}
+
+func healthCheck() int {
+	port := getenv("PORT", "8080")
+	client := &http.Client{Timeout: 3 * time.Second}
+	resp, err := client.Get("http://127.0.0.1:" + port + "/healthz")
+	if err != nil {
+		return 1
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return 1
+	}
+	return 0
 }
 
 func getenv(k, def string) string {
